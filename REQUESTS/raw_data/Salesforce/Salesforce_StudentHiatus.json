@@ -1,0 +1,26 @@
+{
+    "attributes": {
+        "type": "Student_Hiatus__c",
+        "url": "/services/data/v61.0/sobjects/Student_Hiatus__c/a67VW0000002IC9YAM"
+    },
+    "Id": "a67VW0000002IC9YAM",
+    "IsDeleted": false,
+    "Name": "SH-011771",
+    "CreatedDate": "2025-09-23T22:07:29.000+0000",
+    "CreatedById": "0058X00000FJML5QAP",
+    "LastModifiedDate": "2025-10-15T20:59:49.000+0000",
+    "LastModifiedById": "0058X00000FJML5QAP",
+    "SystemModstamp": "2025-10-15T20:59:49.000+0000",
+    "LastViewedDate": "2025-11-24T21:56:01.000+0000",
+    "LastReferencedDate": "2025-11-24T21:56:01.000+0000",
+    "Personal_Program_Plan__c": "a6BVW00000021cd2AA",
+    "End_Date__c": "2026-01-11",
+    "Start_Date__c": "2025-09-20",
+    "Last_Attended_Date__c": "2025-09-19",
+    "Student__c": "a0Y8X00000KmZqUUAV",
+    "Hiatus_Reason__c": "Student's Mental Health",
+    "Hiatus_Type__c": "Leave of Absence",
+    "Colleague_ID__c": null,
+    "Notification_Date__c": "2025-09-22",
+    "Notification_Method__c": null
+}

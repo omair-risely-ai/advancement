@@ -1,0 +1,568 @@
+[
+    {
+        "course_name": "Fitness for Life (Abigail Adatsi)",
+        "course_code": "FIT-101-1003620",
+        "term": "FALL 2025",
+        "overall_grade": 91.0,
+        "grade_breakdown": [
+            {
+                "category_name": "Participation",
+                "weight_percent": 40.0,
+                "points_earned": 36.0,
+                "points_possible": 40.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Wellness Projects",
+                "weight_percent": 30.0,
+                "points_earned": 27.0,
+                "points_possible": 30.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Fitness Assessments",
+                "weight_percent": 30.0,
+                "points_earned": 28.0,
+                "points_possible": 30.0,
+                "calculated_percentage": 93.33
+            }
+        ]
+    },
+    {
+        "course_name": "Empirical Political Research (Abigail Adatsi)",
+        "course_code": "POL-150-1003620",
+        "term": "FALL 2025",
+        "overall_grade": 90.0,
+        "grade_breakdown": [
+            {
+                "category_name": "Research Papers",
+                "weight_percent": 50.0,
+                "points_earned": 90.0,
+                "points_possible": 100.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Labs",
+                "weight_percent": 30.0,
+                "points_earned": 27.0,
+                "points_possible": 30.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Participation",
+                "weight_percent": 20.0,
+                "points_earned": 18.0,
+                "points_possible": 20.0,
+                "calculated_percentage": 90.0
+            }
+        ]
+    },
+    {
+        "course_name": "International Politics (Abigail Adatsi)",
+        "course_code": "POL-020-1003620",
+        "term": "FALL 2025",
+        "overall_grade": 87.0,
+        "grade_breakdown": [
+            {
+                "category_name": "Exams",
+                "weight_percent": 50.0,
+                "points_earned": 84.0,
+                "points_possible": 100.0,
+                "calculated_percentage": 84.0
+            },
+            {
+                "category_name": "Policy Briefs",
+                "weight_percent": 30.0,
+                "points_earned": 45.0,
+                "points_possible": 50.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Participation",
+                "weight_percent": 20.0,
+                "points_earned": 18.0,
+                "points_possible": 20.0,
+                "calculated_percentage": 90.0
+            }
+        ]
+    },
+    {
+        "course_name": "Introduction to New Testament (Abigail Adatsi)",
+        "course_code": "REL-010-1003620",
+        "term": "FALL 2025",
+        "overall_grade": 88.5,
+        "grade_breakdown": [
+            {
+                "category_name": "Exams",
+                "weight_percent": 40.0,
+                "points_earned": 88.0,
+                "points_possible": 100.0,
+                "calculated_percentage": 88.0
+            },
+            {
+                "category_name": "Reading Quizzes",
+                "weight_percent": 30.0,
+                "points_earned": 42.0,
+                "points_possible": 45.0,
+                "calculated_percentage": 93.33
+            },
+            {
+                "category_name": "Reflection Papers",
+                "weight_percent": 30.0,
+                "points_earned": 54.0,
+                "points_possible": 60.0,
+                "calculated_percentage": 90.0
+            }
+        ]
+    },
+    {
+        "course_name": "Facilitating Ethical Communication (Camden Kraus)",
+        "course_code": "COM-210-0634883",
+        "term": "FALL 2025",
+        "overall_grade": 88.5,
+        "grade_breakdown": [
+            {
+                "category_name": "Speeches",
+                "weight_percent": 50.0,
+                "points_earned": 88.0,
+                "points_possible": 100.0,
+                "calculated_percentage": 88.0
+            },
+            {
+                "category_name": "Peer Reviews",
+                "weight_percent": 25.0,
+                "points_earned": 45.0,
+                "points_possible": 50.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Participation",
+                "weight_percent": 25.0,
+                "points_earned": 22.0,
+                "points_possible": 25.0,
+                "calculated_percentage": 88.0
+            }
+        ]
+    },
+    {
+        "course_name": "Introduction to New Testament (Camden Kraus)",
+        "course_code": "REL-010-0634883",
+        "term": "FALL 2025",
+        "overall_grade": 91.0,
+        "grade_breakdown": [
+            {
+                "category_name": "Exams",
+                "weight_percent": 40.0,
+                "points_earned": 36.0,
+                "points_possible": 40.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Essays",
+                "weight_percent": 40.0,
+                "points_earned": 72.0,
+                "points_possible": 80.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Participation",
+                "weight_percent": 20.0,
+                "points_earned": 19.0,
+                "points_possible": 20.0,
+                "calculated_percentage": 95.0
+            }
+        ]
+    },
+    {
+        "course_name": "International Rhetoric (Camden Kraus)",
+        "course_code": "COM-220-0634883",
+        "term": "FALL 2025",
+        "overall_grade": 93.5,
+        "grade_breakdown": [
+            {
+                "category_name": "Presentations",
+                "weight_percent": 50.0,
+                "points_earned": 94.0,
+                "points_possible": 100.0,
+                "calculated_percentage": 94.0
+            },
+            {
+                "category_name": "Analyses",
+                "weight_percent": 30.0,
+                "points_earned": 42.0,
+                "points_possible": 45.0,
+                "calculated_percentage": 93.33
+            },
+            {
+                "category_name": "Participation",
+                "weight_percent": 20.0,
+                "points_earned": 18.0,
+                "points_possible": 20.0,
+                "calculated_percentage": 90.0
+            }
+        ]
+    },
+    {
+        "course_name": "Communication Internship (Camden Kraus)",
+        "course_code": "COM-498-0634883",
+        "term": "FALL 2025",
+        "overall_grade": null,
+        "grade_breakdown": [
+            {
+                "category_name": "Hours Logged",
+                "weight_percent": 70.0,
+                "points_earned": 0.0,
+                "points_possible": 70.0,
+                "calculated_percentage": null
+            },
+            {
+                "category_name": "Supervisor Evaluation",
+                "weight_percent": 30.0,
+                "points_earned": 0.0,
+                "points_possible": 30.0,
+                "calculated_percentage": null
+            }
+        ]
+    },
+    {
+        "course_name": "Volleyball, Beg/Int (Charlotte Williams)",
+        "course_code": "PE-110-0632260",
+        "term": "FALL 2025",
+        "overall_grade": 91.4,
+        "grade_breakdown": [
+            {
+                "category_name": "Participation",
+                "weight_percent": 60.0,
+                "points_earned": 54.0,
+                "points_possible": 60.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Skills Labs",
+                "weight_percent": 25.0,
+                "points_earned": 23.0,
+                "points_possible": 25.0,
+                "calculated_percentage": 92.0
+            },
+            {
+                "category_name": "Reflection",
+                "weight_percent": 15.0,
+                "points_earned": 14.0,
+                "points_possible": 15.0,
+                "calculated_percentage": 93.33
+            }
+        ]
+    },
+    {
+        "course_name": "Child Development: Infancy - Adolescence (Charlotte Williams)",
+        "course_code": "PSY-120-0632260",
+        "term": "FALL 2025",
+        "overall_grade": 90.5,
+        "grade_breakdown": [
+            {
+                "category_name": "Exams",
+                "weight_percent": 50.0,
+                "points_earned": 88.0,
+                "points_possible": 100.0,
+                "calculated_percentage": 88.0
+            },
+            {
+                "category_name": "Attendance",
+                "weight_percent": 25.0,
+                "points_earned": 46.0,
+                "points_possible": 50.0,
+                "calculated_percentage": 92.0
+            },
+            {
+                "category_name": "Labs",
+                "weight_percent": 25.0,
+                "points_earned": 47.0,
+                "points_possible": 50.0,
+                "calculated_percentage": 94.0
+            }
+        ]
+    },
+    {
+        "course_name": "Principles of Corporate Finance (Charlotte Williams)",
+        "course_code": "BUS-140-0632260",
+        "term": "FALL 2025",
+        "overall_grade": 91.2,
+        "grade_breakdown": [
+            {
+                "category_name": "Exams",
+                "weight_percent": 50.0,
+                "points_earned": 92.0,
+                "points_possible": 100.0,
+                "calculated_percentage": 92.0
+            },
+            {
+                "category_name": "Problem Sets",
+                "weight_percent": 30.0,
+                "points_earned": 82.0,
+                "points_possible": 90.0,
+                "calculated_percentage": 91.11
+            },
+            {
+                "category_name": "Participation",
+                "weight_percent": 20.0,
+                "points_earned": 18.0,
+                "points_possible": 20.0,
+                "calculated_percentage": 90.0
+            }
+        ]
+    },
+    {
+        "course_name": "Business Internship (Charlotte Williams)",
+        "course_code": "BUS-198-0632260",
+        "term": "FALL 2025",
+        "overall_grade": null,
+        "grade_breakdown": [
+            {
+                "category_name": "Field Hours",
+                "weight_percent": 70.0,
+                "points_earned": 0.0,
+                "points_possible": 70.0,
+                "calculated_percentage": null
+            },
+            {
+                "category_name": "Supervisor Evaluation",
+                "weight_percent": 30.0,
+                "points_earned": 0.0,
+                "points_possible": 30.0,
+                "calculated_percentage": null
+            }
+        ]
+    },
+    {
+        "course_name": "General Chemistry I Lab (Elizabeth Ortiz)",
+        "course_code": "CHM-005L-0640561",
+        "term": "FALL 2025",
+        "overall_grade": 90.0,
+        "grade_breakdown": [
+            {
+                "category_name": "Lab Reports",
+                "weight_percent": 50.0,
+                "points_earned": 90.0,
+                "points_possible": 100.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Quizzes",
+                "weight_percent": 25.0,
+                "points_earned": 22.0,
+                "points_possible": 25.0,
+                "calculated_percentage": 88.0
+            },
+            {
+                "category_name": "Safety & Participation",
+                "weight_percent": 25.0,
+                "points_earned": 23.0,
+                "points_possible": 25.0,
+                "calculated_percentage": 92.0
+            }
+        ]
+    },
+    {
+        "course_name": "ASP/Honors: Faith & Understanding (Elizabeth Ortiz)",
+        "course_code": "APP-190-0640561",
+        "term": "FALL 2025",
+        "overall_grade": 91.0,
+        "grade_breakdown": [
+            {
+                "category_name": "Critical Responses",
+                "weight_percent": 40.0,
+                "points_earned": 72.0,
+                "points_possible": 80.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Essays",
+                "weight_percent": 40.0,
+                "points_earned": 90.0,
+                "points_possible": 100.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Participation",
+                "weight_percent": 20.0,
+                "points_earned": 19.0,
+                "points_possible": 20.0,
+                "calculated_percentage": 95.0
+            }
+        ]
+    },
+    {
+        "course_name": "General Biology I Lab (Elizabeth Ortiz)",
+        "course_code": "BIO-005L-0640561",
+        "term": "FALL 2025",
+        "overall_grade": 93.6,
+        "grade_breakdown": [
+            {
+                "category_name": "Lab Practicals",
+                "weight_percent": 60.0,
+                "points_earned": 96.0,
+                "points_possible": 100.0,
+                "calculated_percentage": 96.0
+            },
+            {
+                "category_name": "Quizzes",
+                "weight_percent": 20.0,
+                "points_earned": 18.0,
+                "points_possible": 20.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Final Practical",
+                "weight_percent": 20.0,
+                "points_earned": 36.0,
+                "points_possible": 40.0,
+                "calculated_percentage": 90.0
+            }
+        ]
+    },
+    {
+        "course_name": "General Chemistry II Lab (Elizabeth Ortiz)",
+        "course_code": "CHM-006L-0640561",
+        "term": "FALL 2025",
+        "overall_grade": null,
+        "grade_breakdown": [
+            {
+                "category_name": "Prelabs",
+                "weight_percent": 20.0,
+                "points_earned": 0.0,
+                "points_possible": 20.0,
+                "calculated_percentage": null
+            },
+            {
+                "category_name": "Lab Reports",
+                "weight_percent": 60.0,
+                "points_earned": 0.0,
+                "points_possible": 60.0,
+                "calculated_percentage": null
+            },
+            {
+                "category_name": "Final Practical",
+                "weight_percent": 20.0,
+                "points_earned": 0.0,
+                "points_possible": 20.0,
+                "calculated_percentage": null
+            }
+        ]
+    },
+    {
+        "course_name": "Biochemistry Lab (Isaac Song)",
+        "course_code": "CHM-150L-0629009",
+        "term": "FALL 2025",
+        "overall_grade": 93.5,
+        "grade_breakdown": [
+            {
+                "category_name": "Lab Reports",
+                "weight_percent": 50.0,
+                "points_earned": 94.0,
+                "points_possible": 100.0,
+                "calculated_percentage": 94.0
+            },
+            {
+                "category_name": "Quizzes",
+                "weight_percent": 20.0,
+                "points_earned": 18.0,
+                "points_possible": 20.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Practical",
+                "weight_percent": 30.0,
+                "points_earned": 56.0,
+                "points_possible": 60.0,
+                "calculated_percentage": 93.33
+            }
+        ]
+    },
+    {
+        "course_name": "Advanced Methods in Chemistry Lab (Isaac Song)",
+        "course_code": "CHM-170L-0629009",
+        "term": "FALL 2025",
+        "overall_grade": 91.4,
+        "grade_breakdown": [
+            {
+                "category_name": "Projects",
+                "weight_percent": 50.0,
+                "points_earned": 92.0,
+                "points_possible": 100.0,
+                "calculated_percentage": 92.0
+            },
+            {
+                "category_name": "Presentations",
+                "weight_percent": 30.0,
+                "points_earned": 27.0,
+                "points_possible": 30.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Lab Notebook",
+                "weight_percent": 20.0,
+                "points_earned": 18.0,
+                "points_possible": 20.0,
+                "calculated_percentage": 90.0
+            }
+        ]
+    },
+    {
+        "course_name": "Programming Languages (Isaac Song)",
+        "course_code": "CS-135-0629009",
+        "term": "FALL 2025",
+        "overall_grade": 90.6,
+        "grade_breakdown": [
+            {
+                "category_name": "Exams",
+                "weight_percent": 40.0,
+                "points_earned": 86.0,
+                "points_possible": 100.0,
+                "calculated_percentage": 86.0
+            },
+            {
+                "category_name": "Projects",
+                "weight_percent": 40.0,
+                "points_earned": 180.0,
+                "points_possible": 200.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Participation",
+                "weight_percent": 20.0,
+                "points_earned": 19.0,
+                "points_possible": 20.0,
+                "calculated_percentage": 95.0
+            }
+        ]
+    },
+    {
+        "course_name": "Israel-Palestine Conflict Through Film (Isaac Song)",
+        "course_code": "POL-180-0629009",
+        "term": "FALL 2025",
+        "overall_grade": 91.5,
+        "grade_breakdown": [
+            {
+                "category_name": "Essays",
+                "weight_percent": 50.0,
+                "points_earned": 45.0,
+                "points_possible": 50.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Discussions",
+                "weight_percent": 30.0,
+                "points_earned": 27.0,
+                "points_possible": 30.0,
+                "calculated_percentage": 90.0
+            },
+            {
+                "category_name": "Screenings & Reflections",
+                "weight_percent": 20.0,
+                "points_earned": 19.0,
+                "points_possible": 20.0,
+                "calculated_percentage": 95.0
+            }
+        ]
+    }
+]

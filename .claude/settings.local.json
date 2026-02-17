@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:ai-sdk.dev)",
+      "WebFetch(domain:ai.google.dev)",
+      "Bash(npm run build:*)",
+      "Bash(cat:*)",
+      "WebFetch(domain:sdk.vercel.ai)",
+      "WebFetch(domain:github.com)",
+      "Bash(curl:*)",
+      "Bash(pnpm add:*)",
+      "WebFetch(domain:www.npmjs.com)",
+      "Bash(grep:*)",
+      "Bash(cd:*)",
+      "Bash(npm view:*)",
+      "Bash(node run-research-comparison.js:*)",
+      "Bash(chmod:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

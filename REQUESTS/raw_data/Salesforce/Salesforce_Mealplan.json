@@ -1,0 +1,25 @@
+{
+    "attributes": {
+        "type": "Meal_Plan_Assignment__c",
+        "url": "/services/data/v61.0/sobjects/Meal_Plan_Assignment__c/a5iVW000000K0g4YAC"
+    },
+    "Id": "a5iVW000000K0g4YAC",
+    "IsDeleted": false,
+    "Name": "MPA-000067",
+    "CreatedDate": "2024-05-22T15:41:26.000+0000",
+    "CreatedById": "0058X00000G1M53QAF",
+    "LastModifiedDate": "2025-01-29T23:26:25.000+0000",
+    "LastModifiedById": "005VW000000CI7dYAG",
+    "SystemModstamp": "2025-01-29T23:26:25.000+0000",
+    "LastActivityDate": null,
+    "LastViewedDate": "2025-11-24T21:48:22.000+0000",
+    "LastReferencedDate": "2025-11-24T21:48:22.000+0000",
+    "Start_Date__c": "2023-08-28",
+    "End_Date__c": "2023-12-15",
+    "Status__c": "Assigned",
+    "Facility_Assignment__c": "a5X8X000009fdspUAA",
+    "Meal_Plan__c": "a5jVW0000000JsHYAU",
+    "Status_Date__c": "2023-07-11",
+    "MPA_Key__c": "a5X8X000009fdspUAA-a5jVW0000000JsHYAU-Assigned",
+    "Student__c": "a0Y8X00000KmZoZUAV"
+}

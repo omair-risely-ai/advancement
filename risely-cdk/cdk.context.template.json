@@ -1,0 +1,23 @@
+# CDK Context Configuration Template
+
+# Copy this file to cdk.context.json and fill in your actual values
+# Or use these as --context parameters: cdk deploy --context environment=dev
+
+# GOOD NEWS: VPC is automatically discovered by name!
+# Your VPCs should be named: risely-dev, risely-staging, risely-prod
+
+{
+  "context": {
+    # Environment (dev, staging, prod)
+    "environment": "dev",
+
+    # ALB Configuration
+    "albDnsName": "my-alb-1234567890.us-east-1.elb.amazonaws.com",
+    "albZoneId": "Z35SXDOTRQ7X7K",
+    "albListener443Arn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/my-alb/50dc6c495c0c9188/f2f7dc8efc522ab2",
+
+    # Route53 Configuration
+    "route53ZoneId": "Z1234567890ABC",
+    "route53ZoneName": "example.com"
+  }
+}

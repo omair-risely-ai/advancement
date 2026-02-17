@@ -1,0 +1,85 @@
+name: Deploy App and Lambdas to Production
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [closed]
+    branches:
+      - main
+  workflow_run:
+    workflows: ["Deploy CDK Infrastructure"]
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: deploy-all-prod
+  cancel-in-progress: false
+
+jobs:
+  check-cdk-changes:
+    name: Check if CDK changed
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    outputs:
+      cdk_changed: ${{ steps.check.outputs.cdk_changed }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check for CDK changes in PR
+        id: check
+        run: |
+          # Get the list of changed files in the merged PR
+          CHANGED_FILES=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }})
+          if echo "$CHANGED_FILES" | grep -q '^risely-cdk/'; then
+            echo "cdk_changed=true" >> $GITHUB_OUTPUT
+          else
+            echo "cdk_changed=false" >> $GITHUB_OUTPUT
+          fi
+
+  deploy_app:
+    name: Deploy App to Prod
+    needs: [check-cdk-changes]
+    # Skip if PR merge AND CDK changed (workflow_run will trigger after CDK completes)
+    # Run if workflow_run event AND CDK succeeded
+    # Run if PR merge AND CDK did NOT change
+    # Run if workflow_dispatch
+    if: |
+      always() && (
+        github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
+        (github.event_name == 'pull_request' && github.event.pull_request.merged == true && needs.check-cdk-changes.outputs.cdk_changed == 'false')
+      )
+    uses: ./.github/workflows/deploy.yml
+    with:
+      deploy_environment: prod
+    secrets:
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+  # deploy_all_lambdas:
+  #   name: Deploy All Lambdas to Prod
+  #   needs: [check-cdk-changes]
+  #   # Skip if PR merge AND CDK changed (workflow_run will trigger after CDK completes)
+  #   # Run if workflow_run event AND CDK succeeded
+  #   # Run if PR merge AND CDK did NOT change
+  #   # Run if workflow_dispatch
+  #   if: |
+  #     always() && (
+  #       github.event_name == 'workflow_dispatch' ||
+  #       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
+  #       (github.event_name == 'pull_request' && github.event.pull_request.merged == true && needs.check-cdk-changes.outputs.cdk_changed == 'false')
+  #     )
+  #   uses: ./.github/workflows/deploy-lambdas.yml
+  #   with:
+  #     environment: prod
+  #   secrets:
+  #     SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

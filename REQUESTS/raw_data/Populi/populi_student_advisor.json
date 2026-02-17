@@ -1,0 +1,1 @@
+{"object":"list","count":1,"results":1,"results_per_page":null,"pages":1,"page":1,"offset":0,"has_more":false,"data":[{"object":"student_advisor","id":2539024,"student_id":24547414,"advisor_id":8394524,"type":"not_primary","added_at":"2025-08-20T07:27:51+00:00","added_by_id":8404808}],"sandbox":true}

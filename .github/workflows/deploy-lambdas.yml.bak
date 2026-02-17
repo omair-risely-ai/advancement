@@ -1,0 +1,172 @@
+name: Deploy Lambdas
+
+on:
+    workflow_dispatch:
+        inputs:
+            environment:
+                description: "Environment to deploy to"
+                required: true
+                type: choice
+                options:
+                    - dev
+                    - staging
+                    - prod
+            lambdas:
+                description: "Which lambdas to deploy (comma-separated, or 'all')"
+                required: true
+                type: choice
+                default: "all"
+                options:
+                    - all
+                    - default-sync
+                    
+    workflow_call:
+        inputs:
+            environment:
+                description: "Environment to deploy to"
+                required: true
+                type: string
+        secrets:
+            SLACK_WEBHOOK_URL:
+                required: false
+
+jobs:
+    # Determine which lambdas to deploy based on input
+    setup:
+        name: Setup deployment matrix
+        runs-on: ubuntu-latest
+        outputs:
+            matrix: ${{ steps.set-matrix.outputs.matrix }}
+        steps:
+            - name: Set matrix
+              id: set-matrix
+              run: |
+                  LAMBDAS="${{ inputs.lambdas }}"
+                  if [ "$LAMBDAS" = "all" ] || [ -z "$LAMBDAS" ]; then
+                      echo 'matrix=["default-sync"]' >> "$GITHUB_OUTPUT"
+                  else
+                      # Convert comma-separated list to JSON array
+                      JSON_ARRAY=$(echo "$LAMBDAS" | tr ',' '\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | jq -R . | jq -s -c .)
+                      echo "matrix=$JSON_ARRAY" >> "$GITHUB_OUTPUT"
+                  fi
+
+    deploy:
+        name: Deploy ${{ matrix.lambda }}
+        needs: setup
+        runs-on: ubuntu-latest
+        environment: ${{ inputs.environment }}
+        permissions:
+            id-token: write
+            contents: read
+        strategy:
+            matrix:
+                lambda: ${{ fromJson(needs.setup.outputs.matrix) }}
+            fail-fast: false
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: "20"
+
+            - name: Install dependencies
+              working-directory: lambda
+              run: npm ci
+
+            - name: Build TypeScript
+              working-directory: lambda
+              run: npm run build
+
+            - name: Configure AWS Credentials
+              uses: aws-actions/configure-aws-credentials@v4
+              with:
+                  role-to-assume: arn:aws:iam::075343201918:role/Github-Action
+                  role-session-name: GitHub_to_AWS_via_FederatedOIDC
+                  aws-region: us-west-2
+
+            - name: Login to Amazon ECR
+              id: ecr-login
+              uses: aws-actions/amazon-ecr-login@v2
+
+            - name: Set image tag
+              id: image-tag
+              run: |
+                  TAG=$(echo "${GITHUB_SHA}" | cut -c1-7)
+                  echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+            - name: Set handler name
+              id: handler
+              run: |
+                  HANDLER_NAME="${{ matrix.lambda }}"
+                  echo "name=${HANDLER_NAME//-lambda/-handler}" >> "$GITHUB_OUTPUT"
+
+            - name: Set up Docker Buildx
+              uses: docker/setup-buildx-action@v3
+
+            - name: Build and push docker image
+              id: build-image
+              uses: docker/build-push-action@v6
+              with:
+                  context: lambda
+                  push: true
+                  tags: |
+                      ${{ steps.ecr-login.outputs.registry }}/${{ vars.UNIVERSITY_NAME }}-${{ inputs.environment }}-${{ matrix.lambda }}-ecr:latest
+                      ${{ steps.ecr-login.outputs.registry }}/${{ vars.UNIVERSITY_NAME }}-${{ inputs.environment }}-${{ matrix.lambda }}-ecr:${{ steps.image-tag.outputs.tag }}
+                  cache-from: type=registry,ref=${{ steps.ecr-login.outputs.registry }}/${{ vars.UNIVERSITY_NAME }}-${{ inputs.environment }}-${{ matrix.lambda }}-ecr:latest-cache
+                  cache-to: type=registry,ref=${{ steps.ecr-login.outputs.registry }}/${{ vars.UNIVERSITY_NAME }}-${{ inputs.environment }}-${{ matrix.lambda }}-ecr:latest-cache,mode=max,image-manifest=true,oci-mediatypes=true
+                  platforms: linux/amd64
+                  provenance: false
+                  file: lambda/Dockerfile
+                  build-args: |
+                      HANDLER_NAME=${{ steps.handler.outputs.name }}
+                      BUILDKIT_INLINE_CACHE=1
+
+            - name: Notify Slack on build failure
+              if: failure() && steps.build-image.outcome == 'failure'
+              uses: slackapi/slack-github-action@v2
+              env:
+                  SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+              with:
+                  webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
+                  webhook-type: incoming-webhook
+                  payload: |
+                      {
+                        "text": ":x: Lambda build failed for *${{ matrix.lambda }}* on *${{ inputs.environment }}*\n*Commit ID:* (`${{ steps.image-tag.outputs.tag }}`)\n*Actor:* `${{ github.actor }}`\n*Action Logs:* (<https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>) :x:"
+                      }
+
+            - name: Update Lambda function
+              uses: aws-actions/aws-lambda-deploy@v1.1.0
+              id: deploy-lambda
+              with:
+                  function-name: ${{ vars.UNIVERSITY_NAME }}-${{ inputs.environment }}-${{ matrix.lambda }}
+                  image-uri: ${{ steps.ecr-login.outputs.registry }}/${{ vars.UNIVERSITY_NAME }}-${{ inputs.environment }}-${{ matrix.lambda }}-ecr:latest
+                  package-type: Image
+
+            - name: Notify Slack on deployment success
+              if: success()
+              uses: slackapi/slack-github-action@v2
+              env:
+                  SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+              with:
+                  webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
+                  webhook-type: incoming-webhook
+                  payload: |
+                      {
+                        "text": ":rocket: Lambda *${{ matrix.lambda }}* deployed to *${{ inputs.environment }}*\n*Commit ID:* (`${{ steps.image-tag.outputs.tag }}`)\n*Actor:* `${{ github.actor }}`\n*Action Logs:* (<https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>) :white_check_mark:"
+                      }
+
+            - name: Notify Slack on deployment failure
+              if: failure() && steps.deploy-lambda.outcome == 'failure'
+              uses: slackapi/slack-github-action@v2
+              env:
+                  SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+              with:
+                  webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
+                  webhook-type: incoming-webhook
+                  payload: |
+                      {
+                        "text": ":x: Lambda *${{ matrix.lambda }}* deployment failed on *${{ inputs.environment }}*\n*Commit ID:* (`${{ steps.image-tag.outputs.tag }}`)\n*Actor:* `${{ github.actor }}`\n*Action Logs:* (<https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>) :x:"
+                      }

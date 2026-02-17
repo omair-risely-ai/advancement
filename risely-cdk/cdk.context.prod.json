@@ -1,0 +1,12 @@
+{
+  "environment": "prod",
+  "albDnsName": "risely-prod-alb-933628562.us-west-2.elb.amazonaws.com",
+  "albZoneId": "Z1H1FL5HABSF5",
+  "albListener443Arn": "arn:aws:elasticloadbalancing:us-west-2:075343201918:listener/app/risely-prod-alb/af44532ebd85fc5c/e351d5f5ad6d1892",
+  "route53ZoneId": "Z000049522K5KW3IUU89",
+  "route53ZoneName": "risely.ai",
+  "rdsHost": "risely-prod-cluster.cluster-c3s2q4qo8kp7.us-west-2.rds.amazonaws.com",
+  "rdsMasterSecretArn": "arn:aws:secretsmanager:us-west-2:075343201918:secret:rds!cluster-cfc5fa0b-7831-4932-9b45-914fc426f025-m0WMes",
+  "kmsKeyArn": "arn:aws:kms:us-west-2:075343201918:key/15c46c89-ea89-4145-b211-2a1271549221",
+  "enableDatabaseSetup": true
+}

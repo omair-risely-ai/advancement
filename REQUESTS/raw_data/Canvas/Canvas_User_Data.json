@@ -1,0 +1,21 @@
+{
+    "id": 11619,
+    "name": "Rebecca Fowler",
+    "created_at": "2024-06-13T13:34:01-07:00",
+    "sortable_name": "Fowler, Rebecca",
+    "short_name": "Rebecca Fowler",
+    "sis_user_id": "refowler",
+    "integration_id": null,
+    "sis_import_id": 12275,
+    "login_id": "refowler",
+    "avatar_url": "https://westmont.instructure.com/images/messages/avatar-50.png",
+    "last_name": "Fowler",
+    "first_name": "Rebecca",
+    "email": "refowler@westmont.edu",
+    "locale": null,
+    "permissions": {
+        "can_update_name": true,
+        "can_update_avatar": true,
+        "limit_parent_app_web_access": false
+    }
+}

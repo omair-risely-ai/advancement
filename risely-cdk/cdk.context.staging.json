@@ -1,0 +1,12 @@
+{
+  "environment": "staging",
+  "albDnsName": "risely-staging-alb-415898332.us-west-2.elb.amazonaws.com",
+  "albZoneId": "Z1H1FL5HABSF5",
+  "albListener443Arn": "arn:aws:elasticloadbalancing:us-west-2:075343201918:listener/app/risely-staging-alb/ebd275366de7d4c0/19a5d83cd0b5c460",
+  "route53ZoneId": "Z000049522K5KW3IUU89",
+  "route53ZoneName": "risely.ai",
+  "rdsHost": "risely-staging-cluster.cluster-c3s2q4qo8kp7.us-west-2.rds.amazonaws.com",
+  "rdsMasterSecretArn": "arn:aws:secretsmanager:us-west-2:075343201918:secret:rds!cluster-174008e7-df51-4753-98bd-f852f52186ab-pVD2cp",
+  "kmsKeyArn": "arn:aws:kms:us-west-2:075343201918:key/07ca7175-c707-4572-b962-e452c7f9aa6a",
+  "enableDatabaseSetup": true
+}

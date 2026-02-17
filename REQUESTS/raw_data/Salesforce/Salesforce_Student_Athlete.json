@@ -1,0 +1,32 @@
+{
+    "attributes": {
+        "type": "Student_Team_Member__c",
+        "url": "/services/data/v61.0/sobjects/Student_Team_Member__c/a1rVW00000XXX2EYAX"
+    },
+    "Id": "a1rVW00000XXX2EYAX",
+    "IsDeleted": false,
+    "Name": "Andrew Vaccaro - 2025/26 Women's Volleyball",
+    "CreatedDate": "2025-09-24T19:45:02.000+0000",
+    "CreatedById": "00546000001Q9QYAA0",
+    "LastModifiedDate": "2025-09-24T19:45:02.000+0000",
+    "LastModifiedById": "00546000001Q9QYAA0",
+    "SystemModstamp": "2025-09-24T19:45:02.000+0000",
+    "LastActivityDate": null,
+    "LastViewedDate": "2025-11-24T22:22:39.000+0000",
+    "LastReferencedDate": "2025-11-24T22:22:39.000+0000",
+    "Contact__c": "0031L00003SVptFQAT",
+    "Team__c": "a1qVW000004vm8rYAA",
+    "Role__c": "Athlete",
+    "Managed_Mission_Member_ID__c": null,
+    "Team_Member_First_Name__c": "Andrew",
+    "Team_Member_Last_Name__c": "Vaccaro",
+    "Managed_Mission_Team_ID__c": null,
+    "Application__c": null,
+    "Has_Deposit_Been_Paid__c": false,
+    "Payment_Method__c": null,
+    "Contact_Name__c": "Andrew Vaccaro",
+    "Trip_Name__c": "2025/26 Women's Volleyball",
+    "Designation_ID__c": null,
+    "Student__c": "a0Y8X00000KmZqlUAF",
+    "Case_Safe_ID__c": "a1rVW00000XXX2EYAX"
+}

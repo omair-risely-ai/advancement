@@ -1,0 +1,171 @@
+/* React-mentions styles for inline colored mentions */
+/* Class names are auto-generated from the className prop: "mention-input" */
+
+/* Main container */
+.mention-input {
+  position: relative;
+  width: 100%;
+}
+
+/* Control wrapper - MUST have same dimensions as input */
+.mention-input__control {
+  position: relative;
+  min-height: 44px;
+  background: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Highlighter overlay - MUST match textarea exactly */
+.mention-input__highlighter {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  padding: 12px !important;
+  margin: 0 !important;
+  border: none !important;
+  pointer-events: none;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  word-break: break-word;
+  /* Hide the duplicated text - only show colored highlights */
+  color: transparent !important;
+  /* Match textarea font properties exactly */
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  box-sizing: border-box;
+}
+
+/* Actual textarea input */
+.mention-input__input {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  min-height: 44px;
+  max-height: 200px;
+  padding: 12px !important;
+  margin: 0 !important;
+  border: none !important;
+  outline: none !important;
+  resize: none;
+  background: transparent !important;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Text color for the input */
+.mention-input__input {
+  color: #374151;
+}
+
+.dark .mention-input__input {
+  color: #e5e5e5;
+}
+
+.mention-input__input::placeholder {
+  color: #9ca3af;
+}
+
+.dark .mention-input__input::placeholder {
+  color: #737373;
+}
+
+/* Suggestions dropdown container */
+.mention-input__suggestions {
+  background: transparent !important;
+  position: absolute !important;
+  bottom: 100% !important;
+  top: auto !important;
+  left: 0;
+  right: 0;
+  margin-bottom: 8px;
+  z-index: 100;
+}
+
+/* Custom suggestions container */
+.mention-suggestions-container {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.dark .mention-suggestions-container {
+  background: #2a2a2a;
+  border-color: #3a3a3a;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+/* Suggestions list inside container */
+.mention-input__suggestions__list {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 0;
+}
+
+/* Individual suggestion item */
+.mention-input__suggestions__item {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+/* Remove default hover from react-mentions, we handle it in renderSuggestion */
+.mention-input__suggestions__item:hover {
+  background-color: transparent;
+}
+
+.mention-input__suggestions__item--focused {
+  background-color: transparent;
+}
+
+/* Student mention highlight (@) - Blue background only */
+/* Text color comes from the textarea, NOT the highlighter */
+.mention-student {
+  background-color: rgba(59, 130, 246, 0.2);
+  border-radius: 4px;
+  /* NO color here - text comes from textarea */
+}
+
+.dark .mention-student {
+  background-color: rgba(96, 165, 250, 0.25);
+}
+
+/* File mention highlight (#) - Amber background only */
+.mention-file {
+  background-color: rgba(217, 119, 6, 0.2);
+  border-radius: 4px;
+  /* NO color here - text comes from textarea */
+}
+
+.dark .mention-file {
+  background-color: rgba(251, 191, 36, 0.25);
+}
+
+/* Loading state */
+.mention-input__suggestions__loading {
+  padding: 12px;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* No results */
+.mention-input__suggestions__item--empty {
+  padding: 12px;
+  text-align: center;
+  color: #6b7280;
+}

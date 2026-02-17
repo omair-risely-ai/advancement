@@ -1,0 +1,971 @@
+{
+  "tables": [
+    {
+      "name": "Person/Contact",
+      "description": "Unified identity for students, staff, faculty, alumni, donors with demographics and contact info.",
+      "sources": ["Populi populi_student_data.json", "Salesforce Students.json", "Snowflake snowflake_course_data.json", "Canvas Canvas_User_Data.json"],
+      "fields": [
+        "person_id",
+        "external_ids",
+        "name_first",
+        "name_last",
+        "preferred_name",
+        "email_primary",
+        "phone_primary",
+        "birth_date",
+        "gender",
+        "address_line1",
+        "city",
+        "state",
+        "country",
+        "role_flags",
+        "status",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    {
+      "name": "Student Profile",
+      "description": "Student-specific status and attributes.",
+      "sources": ["Salesforce Students.json", "Populi populi_student_data.json", "Snowflake snowflake_students_sample.json", "Canvas Canvas_Student_Login_Info.json"],
+      "fields": [
+        "student_id",
+        "program_level",
+        "class_level",
+        "catalog_year",
+        "residency_status",
+        "citizenship_status",
+        "visa_status",
+        "student_status",
+        "student_type",
+        "advisor_id",
+        "primary_program_plan_id",
+        "primary_major_id",
+        "primary_minor_id",
+        "login_id",
+        "last_login_at"
+      ]
+    },
+    {
+      "name": "Faculty/Advisor",
+      "description": "Instructor/advisor with permissions.",
+      "sources": ["Populi populi_student_advisor.json", "Snowflake snowflake_course_data.json"],
+      "fields": [
+        "faculty_id",
+        "person_id",
+        "role",
+        "department_id",
+        "title",
+        "email",
+        "phone",
+        "active_status"
+      ]
+    },
+    {
+      "name": "Program",
+      "description": "Academic program/level by department.",
+      "sources": ["Populi degrees_populi.json", "Salesforce List_of_majors.json", "Snowflake snowflake_course_data.json"],
+      "fields": [
+        "program_id",
+        "name",
+        "level",
+        "department_id",
+        "cip_code",
+        "length_value",
+        "length_unit",
+        "status",
+        "delivery_method"
+      ]
+    },
+    {
+      "name": "Degree",
+      "description": "Credential tied to a program.",
+      "sources": ["Populi degrees_populi.json", "Salesforce List_of_majors.json"],
+      "fields": [
+        "degree_id",
+        "program_id",
+        "name",
+        "level",
+        "abbreviation",
+        "length_years",
+        "status",
+        "distance_education_flag"
+      ]
+    },
+    {
+      "name": "Major/Minor/Track",
+      "description": "Catalog of majors/minors/concentrations.",
+      "sources": ["Salesforce List_of_majors.json", "Salesforce Students.json", "Snowflake snowflake_course_data.json"],
+      "fields": [
+        "major_id",
+        "degree_id",
+        "name",
+        "type",
+        "department_id",
+        "cip_code",
+        "status",
+        "catalog_year"
+      ]
+    },
+    {
+      "name": "Academic Term",
+      "description": "Term definitions.",
+      "sources": ["Salesforce Salesforce_Term.json", "Canvas Canvas_Courses.json", "Snowflake snowflake_course_data.json"],
+      "fields": [
+        "term_id",
+        "name",
+        "code",
+        "start_date",
+        "end_date",
+        "parent_term_id",
+        "term_type",
+        "registration_open_date",
+        "registration_close_date",
+        "census_date"
+      ]
+    },
+    {
+      "name": "Academic Year/Session",
+      "description": "Grouping of terms into years or sessions.",
+      "sources": ["Snowflake snowflake_students_sample.json", "Salesforce Salesforce_Term.json"],
+      "fields": [
+        "year_id",
+        "name",
+        "year_code",
+        "start_term_id",
+        "end_term_id",
+        "session_type"
+      ]
+    },
+    {
+      "name": "Catalog Course",
+      "description": "Course definitions.",
+      "sources": ["Snowflake snowflake_course_data.json", "Canvas Canvas_Courses.json", "Populi populi_course_offering.json"],
+      "fields": [
+        "catalog_course_id",
+        "subject",
+        "number",
+        "title",
+        "credits",
+        "description",
+        "department_id",
+        "level",
+        "grading_basis_default",
+        "delivery_method_default"
+      ]
+    },
+    {
+      "name": "Course Offering/Section",
+      "description": "Term-specific section.",
+      "sources": ["Populi populi_course_offering.json", "Snowflake snowflake_course_data.json", "Canvas Canvas_Courses.json"],
+      "fields": [
+        "course_offering_id",
+        "catalog_course_id",
+        "term_id",
+        "section_number",
+        "delivery_method",
+        "schedule",
+        "capacity",
+        "roster_visibility",
+        "start_date",
+        "end_date",
+        "location",
+        "primary_instructor_id",
+        "status"
+      ]
+    },
+    {
+      "name": "Enrollment",
+      "description": "Student-to-offering participation.",
+      "sources": ["Populi populi_student_data.json", "Canvas Canvas_Courses.json", "Snowflake snowflake_course_data.json"],
+      "fields": [
+        "enrollment_id",
+        "student_id",
+        "course_offering_id",
+        "status",
+        "status_date",
+        "credits",
+        "grading_basis",
+        "pass_fail",
+        "final_grade",
+        "final_attendance",
+        "enrolled_by_id",
+        "enrollment_source",
+        "updated_at"
+      ]
+    },
+    {
+      "name": "Assignment/Assessment",
+      "description": "Graded work items.",
+      "sources": ["Canvas Canvas_Assignment.json"],
+      "fields": [
+        "assignment_id",
+        "course_offering_id",
+        "name",
+        "type",
+        "points_possible",
+        "weight_percent",
+        "due_at",
+        "lock_at",
+        "submission_types",
+        "grading_type",
+        "published_flag"
+      ]
+    },
+    {
+      "name": "Gradebook/Performance",
+      "description": "Course-level grades and GPA.",
+      "sources": ["Canvas Canvas_Course_Data.json", "Salesforce Personal_Program_Terms.json", "Snowflake snowflake_students_sample.json"],
+      "fields": [
+        "course_offering_id",
+        "student_id",
+        "overall_grade",
+        "category_grades",
+        "term_gpa",
+        "cumulative_gpa",
+        "standing",
+        "credits_attempted",
+        "credits_earned",
+        "quality_points"
+      ]
+    },
+    {
+      "name": "Program Plan (PPP)",
+      "description": "Student-specific plan.",
+      "sources": ["Salesforce Personal_Program_Plans.json"],
+      "fields": [
+        "program_plan_id",
+        "student_id",
+        "program_id",
+        "catalog_year",
+        "start_date",
+        "anticipated_grad_term_id",
+        "active_flag",
+        "major_ids",
+        "minor_ids",
+        "credits_required",
+        "credits_completed",
+        "credits_remaining",
+        "gpa_requirement_status"
+      ]
+    },
+    {
+      "name": "Program Plan Term",
+      "description": "Per-term progress snapshot.",
+      "sources": ["Salesforce Personal_Program_Terms.json"],
+      "fields": [
+        "program_plan_term_id",
+        "program_plan_id",
+        "term_id",
+        "term_gpa",
+        "cumulative_gpa",
+        "academic_standing"
+      ]
+    },
+    {
+      "name": "Planned Course Schedule",
+      "description": "Planned/attempted courses within a plan.",
+      "sources": ["Salesforce Personal_Program_Plan_Course.json"],
+      "fields": [
+        "planned_course_id",
+        "program_plan_id",
+        "term_id",
+        "catalog_course_id",
+        "status",
+        "notes"
+      ]
+    },
+    {
+      "name": "Transfer/Equivalency",
+      "description": "External courses/tests mapped to internal requirements.",
+      "sources": ["Salesforce Salesforce_Equivalency.json"],
+      "fields": [
+        "equivalency_id",
+        "student_id",
+        "external_course",
+        "external_institution",
+        "internal_course_id",
+        "credit_type",
+        "credits_awarded",
+        "grade",
+        "applied_term_id",
+        "applied_on"
+      ]
+    },
+    {
+      "name": "Hold",
+      "description": "Holds impacting registration or finance.",
+      "sources": ["Snowflake snowflake_student_holds.json", "Salesforce Students.json"],
+      "fields": [
+        "hold_id",
+        "student_id",
+        "category",
+        "status",
+        "start_date",
+        "end_date",
+        "reason",
+        "resolution"
+      ]
+    },
+    {
+      "name": "Student Hiatus/Leave",
+      "description": "Leave of absence or withdrawal periods.",
+      "sources": ["Salesforce Salesforce_StudentHiatus.json"],
+      "fields": [
+        "hiatus_id",
+        "student_id",
+        "start_date",
+        "end_date",
+        "type",
+        "reason",
+        "last_attended_date",
+        "notification_date"
+      ]
+    },
+    {
+      "name": "Engagement/Activity",
+      "description": "LMS engagement signals.",
+      "sources": ["Canvas Canvas_Page_Views.json", "Canvas Canvas_Student_Login_Info.json", "Snowflake snowflake_course_data.json"],
+      "fields": [
+        "engagement_id",
+        "student_id",
+        "source_system",
+        "event_type",
+        "timestamp",
+        "url",
+        "session_id",
+        "user_agent",
+        "device",
+        "interaction_seconds",
+        "cumulative_usage"
+      ]
+    },
+    {
+      "name": "Note/Tag/Intervention",
+      "description": "Advisor/faculty notes, tags, flags.",
+      "sources": ["Populi populi_student_data.json"],
+      "fields": [
+        "note_id",
+        "student_id",
+        "author_id",
+        "type",
+        "content",
+        "created_at",
+        "hidden_flag"
+      ]
+    },
+    {
+      "name": "Service Case/Request",
+      "description": "Academic records changes or support tickets.",
+      "sources": ["Salesforce Salesforce_case.json"],
+      "fields": [
+        "case_id",
+        "student_id",
+        "contact_id",
+        "type",
+        "subject",
+        "status",
+        "priority",
+        "opened_at",
+        "closed_at",
+        "description"
+      ]
+    },
+    {
+      "name": "Housing Assignment/Group",
+      "description": "Housing requests/groups and assignments.",
+      "sources": ["Salesforce Salesforce_HousingGroup.json"],
+      "fields": [
+        "housing_group_id",
+        "term_id",
+        "facility_id",
+        "group_name",
+        "status",
+        "member_count",
+        "points",
+        "gender",
+        "request_type",
+        "duration",
+        "assigned_unit"
+      ]
+    },
+    {
+      "name": "Meal Plan Assignment",
+      "description": "Meal plan selections by term.",
+      "sources": ["Salesforce Salesforce_Mealplan.json"],
+      "fields": [
+        "meal_plan_assignment_id",
+        "student_id",
+        "meal_plan_id",
+        "start_date",
+        "end_date",
+        "status",
+        "facility_assignment_id",
+        "status_date"
+      ]
+    },
+    {
+      "name": "Extracurricular Participation",
+      "description": "Activities/clubs participation.",
+      "sources": ["Salesforce Salesforce_Extracurricular.json", "Salesforce Salesforce_Club.json"],
+      "fields": [
+        "extracurricular_id",
+        "student_id",
+        "activity_type",
+        "organization_id",
+        "role",
+        "hours_week",
+        "hours_month",
+        "participate_in_college",
+        "description",
+        "start_date",
+        "end_date"
+      ]
+    },
+    {
+      "name": "Athletics Team Membership",
+      "description": "Athletic team roster membership.",
+      "sources": ["Salesforce Salesforce_Student_Athlete.json"],
+      "fields": [
+        "team_membership_id",
+        "student_id",
+        "team_id",
+        "season",
+        "role",
+        "position",
+        "status",
+        "deposit_paid",
+        "created_date"
+      ]
+    },
+    {
+      "name": "Application (Admissions)",
+      "description": "Application record.",
+      "sources": ["Salesforce Salesforce_CollegeApp.json"],
+      "fields": [
+        "application_id",
+        "contact_id",
+        "student_type",
+        "attending_term_id",
+        "application_type_id",
+        "status",
+        "submitted_date",
+        "sections_completed",
+        "admission_sub_status"
+      ]
+    },
+    {
+      "name": "Test Score",
+      "description": "Standardized or language test results.",
+      "sources": ["Salesforce Salesforce_Testscores.json"],
+      "fields": [
+        "test_score_id",
+        "student_id",
+        "test_type",
+        "test_date",
+        "composite_score",
+        "section_scores",
+        "source",
+        "status",
+        "official_flag"
+      ]
+    },
+    {
+      "name": "Financial Account/Invoice",
+      "description": "Term billing, charges/credits, aid, balances.",
+      "sources": ["Salesforce Salesforce_Invoices.json"],
+      "fields": [
+        "invoice_id",
+        "student_id",
+        "term_id",
+        "billing_start_date",
+        "billing_end_date",
+        "total_charges",
+        "total_credits",
+        "balance",
+        "tuition",
+        "housing",
+        "meal_plan",
+        "fees",
+        "financial_aid",
+        "payment_due_date",
+        "registered_units",
+        "status"
+      ]
+    },
+    {
+      "name": "Donor/Alumni Engagement",
+      "description": "Advancement donor records and giving rollups; link alumni to giving history.",
+      "sources": ["Salesforce Salesforce_Donor.json"],
+      "fields": [
+        "donor_id",
+        "account_id",
+        "contact_id",
+        "address",
+        "giving_rollups",
+        "last_gift_date",
+        "donor_type",
+        "cfy_giving",
+        "lfy_giving"
+      ]
+    }
+  ],
+  "_additional_comment": "Additional tables identified from further data review.",
+  "additional_tables": [
+    {
+      "name": "Student Organization/Club",
+      "description": "Club or organization entity with status, type, leadership, and budget info.",
+      "sources": ["Salesforce Salesforce_Club.json"],
+      "fields": [
+        "club_id",
+        "name",
+        "status",
+        "club_type",
+        "mission_statement",
+        "president_id",
+        "advisor_id",
+        "budget",
+        "meeting_schedule",
+        "social_media_links"
+      ]
+    },
+    {
+      "name": "Geodemographic Context",
+      "description": "Postal/geo-based socioeconomic and connectivity indicators linked to student addresses.",
+      "sources": ["Snowflake snowflake_course_data.json"],
+      "fields": [
+        "geo_context_id",
+        "postal_code",
+        "latitude",
+        "longitude",
+        "poverty_rate",
+        "unemployment_rate",
+        "median_household_income",
+        "broadband_down_mbps",
+        "broadband_up_mbps",
+        "drug_death_rate",
+        "demographic_percentages",
+        "recreation_facilities_per_capita"
+      ]
+    }
+  ],
+  "_ai_agent_wishlist": "Campus-wide data domains to consider for AI agent coverage; not present in current source extracts.",
+  "ai_agent_tables": [
+    {
+      "name": "Library",
+      "description": "Library catalog items and holdings.",
+      "sources": [],
+      "fields": [
+        "library_item_id",
+        "title",
+        "format",
+        "call_number",
+        "subjects",
+        "isbn",
+        "publisher",
+        "pub_year",
+        "availability",
+        "location",
+        "hold_queue_count",
+        "loan_policy",
+        "digital_link"
+      ]
+    },
+    {
+      "name": "Library Circulation/Transactions",
+      "description": "Checkouts, returns, holds, fines.",
+      "sources": [],
+      "fields": [
+        "transaction_id",
+        "patron_id",
+        "item_id",
+        "checkout_at",
+        "due_at",
+        "return_at",
+        "renewals",
+        "fines_assessed",
+        "fines_paid",
+        "lost_flag",
+        "overdue_flag"
+      ]
+    },
+    {
+      "name": "Study Space Reservations",
+      "description": "Reservations for study rooms/labs.",
+      "sources": [],
+      "fields": [
+        "booking_id",
+        "patron_id",
+        "space_id",
+        "start_at",
+        "end_at",
+        "attended_flag",
+        "no_show_flag",
+        "purpose",
+        "participants_count"
+      ]
+    },
+    {
+      "name": "Tutoring/Academic Support",
+      "description": "Tutoring and academic support visits.",
+      "sources": [],
+      "fields": [
+        "session_id",
+        "student_id",
+        "tutor_id",
+        "subject",
+        "course_offering_id",
+        "scheduled_at",
+        "attendance_status",
+        "notes",
+        "referral_source",
+        "delivery_mode"
+      ]
+    },
+    {
+      "name": "Accessibility/Accommodations",
+      "description": "Disability services plans and accommodations.",
+      "sources": [],
+      "fields": [
+        "plan_id",
+        "student_id",
+        "accommodation_type",
+        "effective_from",
+        "effective_to",
+        "approvals",
+        "notes",
+        "status",
+        "review_date",
+        "documentation_on_file"
+      ]
+    },
+    {
+      "name": "Conduct/Compliance",
+      "description": "Conduct cases and compliance tracking.",
+      "sources": [],
+      "fields": [
+        "case_id",
+        "student_id",
+        "category",
+        "opened_at",
+        "status",
+        "allegation",
+        "findings",
+        "outcome",
+        "sanctions",
+        "closed_at",
+        "appeal_status"
+      ]
+    },
+    {
+      "name": "Health/Counseling",
+      "description": "Health and counseling visits (store de-identified/aggregated where required).",
+      "sources": [],
+      "fields": [
+        "visit_id",
+        "student_id",
+        "visit_type",
+        "provider_id",
+        "date",
+        "outcome",
+        "referrals",
+        "follow_up_at",
+        "triage_level"
+      ]
+    },
+    {
+      "name": "Campus Safety/Access",
+      "description": "Access control and safety incidents.",
+      "sources": [],
+      "fields": [
+        "access_event_id",
+        "person_id",
+        "door_id",
+        "timestamp",
+        "result",
+        "incident_flag",
+        "incident_id",
+        "type",
+        "location",
+        "reported_at",
+        "status",
+        "resolution"
+      ]
+    },
+    {
+      "name": "Parking/Transportation",
+      "description": "Parking permits, violations, shuttle usage.",
+      "sources": [],
+      "fields": [
+        "permit_id",
+        "person_id",
+        "vehicle_info",
+        "valid_term",
+        "zone",
+        "violations_count",
+        "violations_detail",
+        "shuttle_route",
+        "ride_timestamp"
+      ]
+    },
+    {
+      "name": "IT Identity/Helpdesk",
+      "description": "Identity lifecycle and IT service desk tickets.",
+      "sources": [],
+      "fields": [
+        "account_id",
+        "provisioned_at",
+        "deprovisioned_at",
+        "mfa_status",
+        "license_sets",
+        "ticket_id",
+        "requester_id",
+        "category",
+        "priority",
+        "status",
+        "opened_at",
+        "resolved_at",
+        "sla_breached_flag"
+      ]
+    },
+    {
+      "name": "Classroom/Space Inventory",
+      "description": "Physical spaces and attributes.",
+      "sources": [],
+      "fields": [
+        "space_id",
+        "building",
+        "room",
+        "capacity",
+        "features",
+        "scheduling_policy",
+        "utilization_rate"
+      ]
+    },
+    {
+      "name": "Event Scheduling/Attendance",
+      "description": "Campus events and attendance.",
+      "sources": [],
+      "fields": [
+        "event_id",
+        "host_org_id",
+        "space_id",
+        "start_at",
+        "end_at",
+        "rsvp_count",
+        "checkins",
+        "attendance_count",
+        "event_type"
+      ]
+    },
+    {
+      "name": "Course Evaluations/Surveys",
+      "description": "Course and instructional feedback.",
+      "sources": [],
+      "fields": [
+        "evaluation_id",
+        "course_offering_id",
+        "student_id",
+        "submitted_at",
+        "scores",
+        "comments",
+        "response_status"
+      ]
+    },
+    {
+      "name": "Career/Experiential",
+      "description": "Internships, placements, and career advising.",
+      "sources": [],
+      "fields": [
+        "placement_id",
+        "student_id",
+        "employer_id",
+        "role",
+        "start_date",
+        "end_date",
+        "status",
+        "compensation",
+        "outcome",
+        "career_appointment_id",
+        "topic",
+        "advisor_id",
+        "industry"
+      ]
+    },
+    {
+      "name": "Research/IRB",
+      "description": "IRB protocols and sponsored research.",
+      "sources": [],
+      "fields": [
+        "protocol_id",
+        "pi_id",
+        "status",
+        "submitted_at",
+        "approved_at",
+        "renewal_due_at",
+        "grant_id",
+        "sponsor",
+        "amount",
+        "period",
+        "effort_commitments",
+        "compliance_training_status"
+      ]
+    },
+    {
+      "name": "Purchasing/Finance Ops",
+      "description": "Procurement, payables, and reimbursements.",
+      "sources": [],
+      "fields": [
+        "po_id",
+        "vendor_id",
+        "cost_center",
+        "amount",
+        "status",
+        "created_at",
+        "received_at",
+        "expense_report_id",
+        "employee_id",
+        "total",
+        "approval_status",
+        "reimbursement_date"
+      ]
+    },
+    {
+      "name": "HR/Workforce",
+      "description": "Employee, position, and payroll basics.",
+      "sources": [],
+      "fields": [
+        "employee_id",
+        "position_id",
+        "job_family",
+        "hire_date",
+        "term_date",
+        "fte",
+        "pay_frequency",
+        "benefits_elections",
+        "time_off_balances",
+        "supervisor_id",
+        "union_code"
+      ]
+    },
+    {
+      "name": "Marketing/Enrollment Funnel",
+      "description": "Prospect funnel, campaigns, campus visits.",
+      "sources": [],
+      "fields": [
+        "lead_id",
+        "channel",
+        "campaign_id",
+        "status",
+        "touchpoints",
+        "conversion_date",
+        "campus_visit_id",
+        "attendee_id",
+        "visit_date",
+        "event_interest_tags"
+      ]
+    },
+    {
+      "name": "Communications/Consent",
+      "description": "Messaging and consent preferences.",
+      "sources": [],
+      "fields": [
+        "communication_id",
+        "recipient_id",
+        "channel",
+        "sent_at",
+        "delivered_flag",
+        "opened_flag",
+        "clicked_flag",
+        "consent_id",
+        "consent_type",
+        "granted_at",
+        "revoked_at",
+        "pronouns",
+        "preferred_name"
+      ]
+    },
+    {
+      "name": "Athletics Performance",
+      "description": "Competition stats and eligibility checks.",
+      "sources": [],
+      "fields": [
+        "game_id",
+        "team_id",
+        "opponent",
+        "date",
+        "result",
+        "player_stats",
+        "minutes_played",
+        "injury_status",
+        "eligibility_check_id",
+        "student_id",
+        "term_id",
+        "status",
+        "last_check_at"
+      ]
+    },
+    {
+      "name": "Facilities/Maintenance",
+      "description": "Work orders and asset upkeep.",
+      "sources": [],
+      "fields": [
+        "work_order_id",
+        "asset_id",
+        "location",
+        "issue_type",
+        "priority",
+        "opened_at",
+        "closed_at",
+        "labor_hours",
+        "parts_cost",
+        "requester_id"
+      ]
+    },
+    {
+      "name": "Utilities/Sustainability",
+      "description": "Energy/water usage and benchmarks.",
+      "sources": [],
+      "fields": [
+        "meter_id",
+        "building_id",
+        "reading_at",
+        "kwh",
+        "water_usage",
+        "gas_usage",
+        "benchmark_scores",
+        "emissions_estimate"
+      ]
+    },
+    {
+      "name": "Alumni/Advancement Events",
+      "description": "Advancement and alumni events.",
+      "sources": [],
+      "fields": [
+        "adv_event_id",
+        "type",
+        "date",
+        "location",
+        "invitees",
+        "attendees",
+        "gifts_attributed",
+        "engagement_score"
+      ]
+    },
+    {
+      "name": "Surveys/Feedback",
+      "description": "Institutional surveys and pulse checks.",
+      "sources": [],
+      "fields": [
+        "survey_id",
+        "population",
+        "launch_at",
+        "close_at",
+        "response_count",
+        "scores",
+        "themes",
+        "response_rate"
+      ]
+    }
+  ]
+}

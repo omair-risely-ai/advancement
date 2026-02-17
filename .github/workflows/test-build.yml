@@ -1,0 +1,42 @@
+name: Test App Build
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths-ignore:
+      - 'lambda/**'
+      - 'risely-cdk/**'
+      - '*.md'
+      - 'docs/**'
+
+jobs:
+  test_build:
+    name: Test npm build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run build
+        id: build
+        run: npm run build
+
+      - name: Notify Slack on build failure
+        if: failure()
+        uses: slackapi/slack-github-action@v2
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
+          webhook-type: incoming-webhook
+          payload: |
+            {
+              "text": ":x: ${{ vars.UNIVERSITY_NAME }} build failed on PR #${{ github.event.pull_request.number }}\n*PR:* <${{ github.event.pull_request.html_url }}|${{ github.event.pull_request.title }}>\n*Author:* `${{ github.event.pull_request.user.login }}`\n*Action Logs:* (<https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>) :x:"
+            }

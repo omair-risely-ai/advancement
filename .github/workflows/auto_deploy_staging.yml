@@ -1,0 +1,67 @@
+name: Deploy App to Staging
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - staging
+    paths-ignore:
+      - 'lambda/**'
+  workflow_run:
+    workflows: ["Deploy CDK Infrastructure"]
+    types:
+      - completed
+    branches:
+      - staging
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: staging-app-deploy
+  cancel-in-progress: false
+
+jobs:
+  check-cdk-changes:
+    name: Check if CDK changed
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    outputs:
+      cdk_changed: ${{ steps.check.outputs.cdk_changed }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Check for CDK changes
+        id: check
+        run: |
+          if git diff --name-only HEAD~1 HEAD | grep -q '^risely-cdk/'; then
+            echo "cdk_changed=true" >> $GITHUB_OUTPUT
+          else
+            echo "cdk_changed=false" >> $GITHUB_OUTPUT
+          fi
+
+  deploy_app:
+    name: Deploy App to Staging
+    needs: [check-cdk-changes]
+    # Skip if push event AND CDK changed (workflow_run will trigger after CDK completes)
+    # Run if workflow_run event AND CDK succeeded
+    # Run if push event AND CDK did NOT change
+    # Run if workflow_dispatch
+    if: |
+      always() && (
+        github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
+        (github.event_name == 'push' && needs.check-cdk-changes.outputs.cdk_changed == 'false')
+      )
+    uses: ./.github/workflows/deploy.yml
+    with:
+      deploy_environment: staging
+      pr_number: ${{ github.event.pull_request.number }}
+      pr_url: ${{ github.event.pull_request.html_url }}
+    secrets:
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

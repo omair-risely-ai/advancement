@@ -1,0 +1,2032 @@
+{
+    "columns": [
+        {
+            "ascendingLabel": "Z-A",
+            "descendingLabel": "A-Z",
+            "fieldNameOrPath": "Name",
+            "hidden": false,
+            "label": "Account Name",
+            "searchable": true,
+            "selectListItem": "Name",
+            "sortDirection": "ascending",
+            "sortIndex": 0,
+            "sortable": true,
+            "type": "string"
+        },
+        {
+            "ascendingLabel": "Z-A",
+            "descendingLabel": "A-Z",
+            "fieldNameOrPath": "Display_Name__c",
+            "hidden": false,
+            "label": "Display Name",
+            "searchable": true,
+            "selectListItem": "Display_Name__c",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": true,
+            "type": "string"
+        },
+        {
+            "ascendingLabel": "Ascending",
+            "descendingLabel": "Descending",
+            "fieldNameOrPath": "Academic_Department__r.Name",
+            "hidden": false,
+            "label": "Academic Department",
+            "searchable": false,
+            "selectListItem": "Academic_Department__r.Name",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": true,
+            "type": "reference"
+        },
+        {
+            "ascendingLabel": "Z-A",
+            "descendingLabel": "A-Z",
+            "fieldNameOrPath": "Degree_Name__c",
+            "hidden": false,
+            "label": "Degree Name",
+            "searchable": true,
+            "selectListItem": "Degree_Name__c",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": true,
+            "type": "string"
+        },
+        {
+            "ascendingLabel": "Z-A",
+            "descendingLabel": "A-Z",
+            "fieldNameOrPath": "Colleague_Id__c",
+            "hidden": false,
+            "label": "Colleague Id",
+            "searchable": true,
+            "selectListItem": "Colleague_Id__c",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": true,
+            "type": "string"
+        },
+        {
+            "ascendingLabel": "Z-A",
+            "descendingLabel": "A-Z",
+            "fieldNameOrPath": "Track_Name__c",
+            "hidden": false,
+            "label": "Track Name",
+            "searchable": true,
+            "selectListItem": "Track_Name__c",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": true,
+            "type": "string"
+        },
+        {
+            "ascendingLabel": "Deselected",
+            "descendingLabel": "Selected",
+            "fieldNameOrPath": "Active__c",
+            "hidden": false,
+            "label": "Active",
+            "searchable": false,
+            "selectListItem": "Active__c",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": true,
+            "type": "boolean"
+        },
+        {
+            "ascendingLabel": "Low to High",
+            "descendingLabel": "High to Low",
+            "fieldNameOrPath": "Academic_Program_Type__c",
+            "hidden": false,
+            "label": "Academic Program Type",
+            "searchable": true,
+            "selectListItem": "toLabel(Academic_Program_Type__c)",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": true,
+            "type": "picklist"
+        },
+        {
+            "ascendingLabel": "Low to High",
+            "descendingLabel": "High to Low",
+            "fieldNameOrPath": "Academic_Description__c",
+            "hidden": false,
+            "label": "Academic Description",
+            "searchable": true,
+            "selectListItem": "toLabel(Academic_Description__c)",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": true,
+            "type": "picklist"
+        },
+        {
+            "ascendingLabel": "Ascending",
+            "descendingLabel": "Descending",
+            "fieldNameOrPath": "Subject__r.Name",
+            "hidden": false,
+            "label": "Subject",
+            "searchable": false,
+            "selectListItem": "Subject__r.Name",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": true,
+            "type": "reference"
+        },
+        {
+            "ascendingLabel": null,
+            "descendingLabel": null,
+            "fieldNameOrPath": "Id",
+            "hidden": true,
+            "label": "Account ID",
+            "searchable": false,
+            "selectListItem": "Id",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": false,
+            "type": "id"
+        },
+        {
+            "ascendingLabel": null,
+            "descendingLabel": null,
+            "fieldNameOrPath": "RecordTypeId",
+            "hidden": true,
+            "label": "Record Type ID",
+            "searchable": false,
+            "selectListItem": "RecordTypeId",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": false,
+            "type": "reference"
+        },
+        {
+            "ascendingLabel": null,
+            "descendingLabel": null,
+            "fieldNameOrPath": "CreatedDate",
+            "hidden": true,
+            "label": "Created Date",
+            "searchable": false,
+            "selectListItem": "CreatedDate",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": false,
+            "type": "datetime"
+        },
+        {
+            "ascendingLabel": null,
+            "descendingLabel": null,
+            "fieldNameOrPath": "LastModifiedDate",
+            "hidden": true,
+            "label": "Last Modified Date",
+            "searchable": false,
+            "selectListItem": "LastModifiedDate",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": false,
+            "type": "datetime"
+        },
+        {
+            "ascendingLabel": null,
+            "descendingLabel": null,
+            "fieldNameOrPath": "SystemModstamp",
+            "hidden": true,
+            "label": "System Modstamp",
+            "searchable": false,
+            "selectListItem": "SystemModstamp",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": false,
+            "type": "datetime"
+        },
+        {
+            "ascendingLabel": null,
+            "descendingLabel": null,
+            "fieldNameOrPath": "Academic_Department__c",
+            "hidden": true,
+            "label": "Academic Department",
+            "searchable": false,
+            "selectListItem": "Academic_Department__c",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": false,
+            "type": "reference"
+        },
+        {
+            "ascendingLabel": null,
+            "descendingLabel": null,
+            "fieldNameOrPath": "Subject__c",
+            "hidden": true,
+            "label": "Subject",
+            "searchable": false,
+            "selectListItem": "Subject__c",
+            "sortDirection": null,
+            "sortIndex": null,
+            "sortable": false,
+            "type": "reference"
+        }
+    ],
+    "developerName": "Academic_Programs",
+    "done": true,
+    "id": "00B8X00000BDXGL",
+    "label": "Academic Programs",
+    "records": [
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Anthropology - Minor"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Anthropology"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Sociology and Anthropology"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "AN"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Minor"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Anthropology"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Anthropology"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlRIQA1"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:25 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Mon Apr 22 16:19:57 GMT 2024"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Mon Apr 22 16:19:57 GMT 2024"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktHQAR"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtviQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Applied Mathematics - Minor"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Applied Mathematics"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Mathematics & Computer Science"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Minor"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Applied Mathematics"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Mathematics"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlRoQAL"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:29 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Fri Aug 22 15:33:06 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Fri Aug 22 15:33:06 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktcQAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtvAQAS"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Art - B.A. Graphic Arts"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Bachelor of Arts in Art - Graphic Arts"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Art"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Arts"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "ART_GA.BA"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": "B.A. Graphic Arts"
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Art"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Art"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlRPQA1"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:25 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Mon Oct 20 22:41:43 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Mon Oct 20 22:41:43 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003Bwku1QAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtvfQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Art - B.A. Studio Art"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Bachelor of Arts in Art - Studio"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Art"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Arts"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "ART.BA"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": "B.A. Studio"
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Art"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Art"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlRQQA1"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:25 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Fri Nov 14 22:17:56 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Fri Nov 14 22:17:56 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003Bwku1QAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtvfQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Art History - B.A. General"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Bachelor of Arts in Art History - B.A. General"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Art"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Arts"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "AH.BA"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": "B.A. General"
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Art History"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Art"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlROQA1"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:25 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Wed Sep 24 21:30:22 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Wed Sep 24 21:30:22 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003Bwku1QAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtvfQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Art History - Minor"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Art History"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Art"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "AH"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Minor"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Art History"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Art"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlRRQA1"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:25 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Mon Apr 22 16:22:14 GMT 2024"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Mon Apr 22 16:22:14 GMT 2024"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003Bwku1QAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtvfQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Art Studio - Minor"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Art Studio"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Art"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "AS"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Minor"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Art Studio"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Art"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlRSQA1"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:25 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Tue Sep 09 17:55:48 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Tue Sep 09 17:55:48 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003Bwku1QAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtvfQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Astrophysics - Minor"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Astrophysics"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Physics"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Minor"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Astrophysics"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Physics"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "001VW000004aGVRYA2"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue Feb 06 16:54:45 GMT 2024"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Wed Mar 26 23:20:19 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Wed Mar 26 23:20:25 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktQQAR"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtuvQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "B.A. in Anthropology"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Anthropology"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Sociology and Anthropology"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Arts"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "AN.BA"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Anthropology"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Anthropology"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlHLQA1"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:30:36 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Wed Oct 15 21:48:24 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Wed Oct 15 21:48:24 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktHQAR"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtviQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "B.A. in Environmental Studies"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "B.A. in Environmental Studies"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Interdisciplinary Studies"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Arts"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "IEVS.BA"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Interdisciplinary Studies"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Interdisciplinary Studies"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003NMoQRQA1"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Fri Oct 13 21:39:00 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Wed Oct 15 21:48:34 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Wed Oct 15 21:48:34 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003NMLLhQAP"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtvDQAS"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "B.A. in Global Health"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Bachelor of Arts in Global Health - B.A."
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Interdisciplinary Studies"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Arts"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Interdisciplinary Studies"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Interdisciplinary Studies"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "001VW00000T0TXbYAN"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 20 17:33:37 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Wed Oct 15 21:48:48 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Wed Oct 15 21:48:48 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003NMLLhQAP"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtvDQAS"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "B.A. in Politics, Philosophy, and Economics"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "B.A. in Politics, Philosophy, and Economics"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Interdisciplinary Studies"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Arts"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Interdisciplinary Studies"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Interdisciplinary Studies"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "001VW00000SpjPcYAJ"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Fri May 16 18:17:28 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Wed Oct 15 21:48:42 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Wed Oct 15 21:48:42 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003NMLLhQAP"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtvDQAS"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "BA in Politics, Philosophy, and Economics"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "BA in Politics, Philosophy, and Economics"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Economics and Business"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Arts"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Interdisciplinary Studies"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Interdisciplinary Studies"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "001VW00000Zxj52YAB"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue Sep 23 19:58:17 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Wed Oct 15 21:48:55 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Wed Oct 15 21:48:55 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktpQAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtvDQAS"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Biblical Languages - Minor"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Biblical Languages"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Religious Studies"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "BL"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Minor"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Biblical Languages"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Religious Studies"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlHTQA1"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:30:36 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Mon Apr 22 16:22:14 GMT 2024"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Mon Apr 22 16:22:14 GMT 2024"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktJQAR"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtuoQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Biology - B.A. General"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Bachelor of Arts in Biology - B.A. General"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Arts"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "BIO.BA"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": "B.A. General"
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlRaQAL"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:25 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Mon Sep 01 19:18:17 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Mon Sep 01 19:18:17 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktzQAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtveQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Biology - B.S. Cellular and Molecular"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Bachelor of Science in Biology - B.S. Cellular & Molecular Biology"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Science"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "BIO_CM.BS"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": "B.S. Cellular & Molecular Biology"
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlRWQA1"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:25 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Thu May 01 16:57:33 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Thu May 01 16:57:33 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktzQAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtveQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Biology - B.S. Ecology, Evolution and Natural History"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Bachelor of Science in Biology - B.S. Ecology, Evolution/Natural History"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Science"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "BIO_BNH.BS"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": "B.S. Ecology, Evolution/Natural History"
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlRYQA1"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:25 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Fri Oct 24 22:19:04 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Fri Oct 24 22:19:04 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktzQAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtveQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Biology - B.S. General"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Bachelor of Science in Biology - B.S. General"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Science"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "BIO_BSG.BS"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": "B.S. General"
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlRXQA1"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:25 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Thu Oct 23 20:37:44 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Thu Oct 23 20:37:44 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktzQAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtveQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Biology - B.S. Genomics and Bioinformatics"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Bachelor of Science in Biology - B.S. Genomics and Bioinformatics"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Science"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": "B.S. Genomics and Bioinformatics"
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "001VW00000ZP2UGYA1"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Fri Sep 12 15:33:07 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Fri Sep 12 15:33:10 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Fri Sep 12 15:33:13 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktzQAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtveQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Biology - Minor"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "BIO"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Minor"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Biology"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlRZQA1"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:25 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Wed Apr 30 02:52:16 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Wed Apr 30 02:52:16 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktzQAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtveQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Certificate in Theological Leadership"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Certificate in Theological Leadership"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Religious Studies"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "CTL.CERT"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": null
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Theological Leadership"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Theological Leadership"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003P22LMQAZ"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Sat Dec 02 02:53:37 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Wed Oct 15 21:49:16 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Wed Oct 15 21:49:18 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktJQAR"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a63VW00000001SLYAY"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Chemistry - B.A. Biochemistry"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Bachelor of Arts in Chemistry - B.A. Biochemistry"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Chemistry"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Arts"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "CHM_CBI.BA"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": "B.A. Biochemistry"
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Chemistry"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Chemistry"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlRgQAL"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:25 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Thu Apr 24 22:28:28 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Thu Apr 24 22:28:28 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktwQAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtvcQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Chemistry - B.A. Chemical Engineering 3/2"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Bachelor of Arts in Chemistry - B.A. Chemical Engineering"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Chemistry"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Arts"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "CHM_CCE.BA"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": "B.A. Chemical Engineering"
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Chemistry"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Chemistry"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlReQAL"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:25 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Mon Apr 22 16:22:14 GMT 2024"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Mon Apr 22 16:22:14 GMT 2024"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktwQAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtvcQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Chemistry - B.A. General"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Bachelor of Arts in Chemistry - B.A. General"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Chemistry"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Arts"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "CHM_BAG.BA"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": "B.A. General"
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Chemistry"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Chemistry"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlRiQAL"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:29 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Thu Nov 14 22:33:34 GMT 2024"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Thu Nov 14 22:33:34 GMT 2024"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktwQAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtvcQAC"
+                }
+            ]
+        },
+        {
+            "columns": [
+                {
+                    "fieldNameOrPath": "Name",
+                    "value": "Chemistry - B.S. Biochemistry"
+                },
+                {
+                    "fieldNameOrPath": "Display_Name__c",
+                    "value": "Bachelor of Science in Chemistry - B.S. Biochemistry"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__r.Name",
+                    "value": "Chemistry"
+                },
+                {
+                    "fieldNameOrPath": "Degree_Name__c",
+                    "value": "Bachelor of Science"
+                },
+                {
+                    "fieldNameOrPath": "Colleague_Id__c",
+                    "value": "CHM_CBI.BS"
+                },
+                {
+                    "fieldNameOrPath": "Track_Name__c",
+                    "value": "B.S. Biochemistry"
+                },
+                {
+                    "fieldNameOrPath": "Active__c",
+                    "value": "true"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Program_Type__c",
+                    "value": "Major"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Description__c",
+                    "value": "Chemistry"
+                },
+                {
+                    "fieldNameOrPath": "Subject__r.Name",
+                    "value": "Chemistry"
+                },
+                {
+                    "fieldNameOrPath": "Id",
+                    "value": "0018X00003GSlRfQAL"
+                },
+                {
+                    "fieldNameOrPath": "RecordTypeId",
+                    "value": "01246000000tJB9AAM"
+                },
+                {
+                    "fieldNameOrPath": "CreatedDate",
+                    "value": "Tue May 16 06:31:25 GMT 2023"
+                },
+                {
+                    "fieldNameOrPath": "LastModifiedDate",
+                    "value": "Tue Sep 09 19:14:39 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "SystemModstamp",
+                    "value": "Tue Sep 09 19:14:39 GMT 2025"
+                },
+                {
+                    "fieldNameOrPath": "Academic_Department__c",
+                    "value": "0018X00003BwktwQAB"
+                },
+                {
+                    "fieldNameOrPath": "Subject__c",
+                    "value": "a638X000002GtvcQAC"
+                }
+            ]
+        }
+    ],
+    "size": 25
+}

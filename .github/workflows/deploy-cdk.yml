@@ -1,0 +1,125 @@
+name: Deploy CDK Infrastructure
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Environment to deploy to"
+        required: true
+        type: choice
+        options:
+          - dev
+          - staging
+          - prod
+      apply:
+        description: "Apply changes (uncheck for diff only)"
+        required: true
+        type: boolean
+        default: false
+  push:
+    branches:
+      - dev
+      - staging
+    paths:
+      - "risely-cdk/**"
+  pull_request:
+    types: [closed]
+    branches:
+      - main
+    paths:
+      - "risely-cdk/**"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    name: CDK Deploy
+    if: github.event.pull_request.merged == true || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || github.ref == 'refs/heads/dev' && 'dev' || github.ref == 'refs/heads/staging' && 'staging' || 'prod' }}
+    concurrency:
+      group: cdk-${{ github.event_name == 'workflow_dispatch' && inputs.environment || github.ref == 'refs/heads/dev' && 'dev' || github.ref == 'refs/heads/staging' && 'staging' || 'prod' }}
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set environment
+        id: env
+        run: |
+          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+            echo "environment=${{ inputs.environment }}" >> $GITHUB_OUTPUT
+            echo "should_apply=${{ inputs.apply }}" >> $GITHUB_OUTPUT
+          elif [ "${{ github.ref }}" == "refs/heads/dev" ]; then
+            echo "environment=dev" >> $GITHUB_OUTPUT
+            echo "should_apply=true" >> $GITHUB_OUTPUT
+          elif [ "${{ github.ref }}" == "refs/heads/staging" ]; then
+            echo "environment=staging" >> $GITHUB_OUTPUT
+            echo "should_apply=true" >> $GITHUB_OUTPUT
+          else
+            echo "environment=prod" >> $GITHUB_OUTPUT
+            echo "should_apply=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: risely-cdk/package.json
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::075343201918:role/Github-Action
+          role-session-name: GitHub_to_AWS_via_FederatedOIDC
+          aws-region: us-west-2
+
+      - name: Install dependencies
+        working-directory: ./risely-cdk
+        run: |
+          npm install
+          npm install -g aws-cdk
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Cache Docker layers
+        uses: actions/cache@v4
+        with:
+          path: /tmp/.buildx-cache
+          key: ${{ runner.os }}-buildx-cdk-${{ hashFiles('risely-cdk/**') }}
+          restore-keys: |
+            ${{ runner.os }}-buildx-cdk-
+
+      - name: Build CDK
+        working-directory: ./risely-cdk
+        env:
+          DOCKER_BUILDKIT: 1
+        run: npm run build
+
+      - name: CDK Diff
+        working-directory: ./risely-cdk
+        run: cdk diff --no-change-set --context environment=${{ steps.env.outputs.environment }}
+
+      - name: CDK Deploy
+        id: cdk-deploy
+        if: steps.env.outputs.should_apply == 'true'
+        working-directory: ./risely-cdk
+        run: cdk deploy --context environment=${{ steps.env.outputs.environment }} --require-approval never
+
+      - name: Notify Slack on CDK deploy failure
+        if: failure() && steps.cdk-deploy.outcome == 'failure'
+        uses: slackapi/slack-github-action@v2
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
+          webhook-type: incoming-webhook
+          payload: |
+            {
+              "text": ":x: Risely CDK deploy for ${{ vars.UNIVERSITY_NAME }} failed on *${{ steps.env.outputs.environment }}*\n*Actor:* `${{ github.actor }}`\n*Action Logs:* (<https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>) :x:"
+            }

@@ -1,0 +1,202 @@
+#
+# This workflow builds a Docker image, pushes it to ECR, and deploys it to one or more ECS services.
+#
+
+name: Deploy App to ECS
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_environment:
+        description: 'Select the environment to deploy to'
+        required: true
+        default: 'dev'
+        type: choice
+        options:
+          - dev
+          - staging
+          - prod
+  workflow_call:
+    inputs:
+      deploy_environment:
+        required: true
+        type: string
+      pr_number:
+        required: false
+        type: string
+      pr_url:
+        required: false
+        type: string
+    secrets:
+      SLACK_WEBHOOK_URL:
+        required: true
+
+concurrency:
+  group: ecs-deploy-${{ inputs.deploy_environment }}
+  cancel-in-progress: false
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+
+jobs:
+  build_and_push:
+    environment: ${{ inputs.deploy_environment }}
+    runs-on: ubuntu-latest
+    outputs:
+      image_tag: ${{ steps.image-tag.outputs.tag }}
+      ecr_registry: ${{ steps.ecr-login.outputs.registry }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::075343201918:role/Github-Action
+          role-session-name: GitHub_to_AWS_via_FederatedOIDC
+          aws-region: us-west-2
+
+      - name: Login to Amazon ECR
+        id: ecr-login
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Set image tag
+        id: image-tag
+        run: |
+          TAG=$(echo "${GITHUB_SHA}" | cut -c1-7)
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Set environment URLs
+        id: env-urls
+        run: |
+          if [ "${{ inputs.deploy_environment }}" = "staging" ]; then
+            echo "server_url=https://${{ vars.UNIVERSITY_NAME }}.staging.risely.ai:443" >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.deploy_environment }}" = "prod" ]; then
+            echo "server_url=https://${{ vars.UNIVERSITY_NAME }}.risely.ai:443" >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.deploy_environment }}" = "dev" ]; then
+            echo "server_url=https://${{ vars.UNIVERSITY_NAME }}.dev.risely.ai:443" >> "$GITHUB_OUTPUT"
+          else
+            echo "server_url=https://${{ vars.UNIVERSITY_NAME }}.staging.risely.ai" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build and push docker image
+        id: build-image
+        uses: docker/build-push-action@v6
+        with:
+          push: true
+          tags: |
+            ${{ steps.ecr-login.outputs.registry }}/${{ vars.UNIVERSITY_NAME }}-${{ inputs.deploy_environment }}-ecr:latest
+            ${{ steps.ecr-login.outputs.registry }}/${{ vars.UNIVERSITY_NAME }}-${{ inputs.deploy_environment }}-ecr:${{ steps.image-tag.outputs.tag }}
+          cache-from: type=registry,ref=${{ steps.ecr-login.outputs.registry }}/${{ vars.UNIVERSITY_NAME }}-${{ inputs.deploy_environment }}-ecr:latest-cache
+          cache-to: type=registry,ref=${{ steps.ecr-login.outputs.registry }}/${{ vars.UNIVERSITY_NAME }}-${{ inputs.deploy_environment }}-ecr:latest-cache,mode=max,image-manifest=true,oci-mediatypes=true
+          build-args: |
+            BUILDKIT_INLINE_CACHE=1
+
+      - name: Notify Slack on build failure
+        if: failure()
+        uses: slackapi/slack-github-action@v2
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
+          webhook-type: incoming-webhook
+          payload: |
+            {
+              "text": ":x: App build failed for *${{ inputs.deploy_environment }}*\n*Commit ID:* (`${{ steps.image-tag.outputs.tag }}`)\n*Actor:* `${{ github.actor }}`${{ (inputs.pr_url && inputs.pr_number) && format('\n*PR:* <{0}|#{1}>', inputs.pr_url, inputs.pr_number) || (github.event.pull_request.html_url && format('\n*PR:* <{0}|#{1}>', github.event.pull_request.html_url, github.event.pull_request.number)) || '' }}\n*Action Logs:* (<https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>) :x:"
+            }
+
+  deploy:
+    needs: build_and_push
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.deploy_environment }}
+    steps:
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::075343201918:role/Github-Action
+          role-session-name: GitHub_to_AWS_via_FederatedOIDC
+          aws-region: us-west-2
+
+      - name: Login to Amazon ECR
+        id: ecr-login
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Download current ECS task definition
+        id: fetch-task-def
+        env:
+          AWS_REGION: us-west-2
+        run: |
+          TASK_DEF_ARN=$(aws ecs describe-services \
+            --cluster ${{ vars.UNIVERSITY_NAME }}-${{ inputs.deploy_environment }}-cluster \
+            --services ${{ vars.UNIVERSITY_NAME }}-service \
+            --region $AWS_REGION \
+            --query "services[0].taskDefinition" --output text)
+          aws ecs describe-task-definition \
+            --task-definition "$TASK_DEF_ARN" \
+            --region "$AWS_REGION" \
+            | jq '.taskDefinition' > task-definition.json
+
+      - name: Fill in the new image ID in ECS task definition
+        id: task-def
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: task-definition.json
+          container-name: ${{ vars.UNIVERSITY_NAME }}-${{ inputs.deploy_environment }}-container
+          image: ${{ needs.build_and_push.outputs.ecr_registry }}/${{ vars.UNIVERSITY_NAME }}-${{ inputs.deploy_environment }}-ecr:${{ needs.build_and_push.outputs.image_tag }}
+
+      - name: Deploy updated ECS task definition
+        id: deploy-task-def
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.task-def.outputs.task-definition }}
+          service: ${{ vars.UNIVERSITY_NAME }}-service
+          cluster: ${{ vars.UNIVERSITY_NAME }}-${{ inputs.deploy_environment }}-cluster
+          wait-for-service-stability: true
+
+      - name: Verify new task definition was deployed
+        env:
+          AWS_REGION: us-west-2
+          EXPECTED_TASK_DEF_ARN: ${{ steps.deploy-task-def.outputs.task-definition-arn }}
+          SERVICE: ${{ vars.UNIVERSITY_NAME }}-service
+          CLUSTER: ${{ vars.UNIVERSITY_NAME }}-${{ inputs.deploy_environment }}-cluster
+        run: |
+          DEPLOYED_TASK_DEF=$(aws ecs describe-services \
+            --cluster "$CLUSTER" \
+            --services "$SERVICE" \
+            --region "$AWS_REGION" \
+            --query "services[0].taskDefinition" --output text)
+
+          echo "Deployed: $DEPLOYED_TASK_DEF"
+          echo "Expected: $EXPECTED_TASK_DEF_ARN"
+
+          if [ "$DEPLOYED_TASK_DEF" != "$EXPECTED_TASK_DEF_ARN" ]; then
+            echo "::error::Deployment failed! Service rolled back to previous task definition."
+            exit 1
+          fi
+
+          echo "Verified! New task definition is running."
+
+      - name: Notify Slack on success
+        if: success()
+        uses: slackapi/slack-github-action@v2
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
+          webhook-type: incoming-webhook
+          payload: |
+            {
+              "text": ":rocket: ${{ vars.UNIVERSITY_NAME }} Deployment to *${{ inputs.deploy_environment }}* succeeded\n*Commit ID:* (`${{ needs.build_and_push.outputs.image_tag }}`)\n*ECS Service:* `${{ vars.UNIVERSITY_NAME }}-service`\n*Actor:* `${{ github.actor }}`${{ (inputs.pr_url && inputs.pr_number) && format('\n*PR:* <{0}|#{1}>', inputs.pr_url, inputs.pr_number) || (github.event.pull_request.html_url && format('\n*PR:* <{0}|#{1}>', github.event.pull_request.html_url, github.event.pull_request.number)) || '' }}\n*Action Logs:* (<https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>) :white_check_mark:"
+            }
+
+      - name: Notify Slack on failure
+        if: failure()
+        uses: slackapi/slack-github-action@v2
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
+          webhook-type: incoming-webhook
+          payload: |
+            {
+              "text": ":x: ${{ vars.UNIVERSITY_NAME }} Deployment to *${{ inputs.deploy_environment }}* failed\n*Commit ID:* (`${{ needs.build_and_push.outputs.image_tag }}`)\n*ECS Service:* `${{ vars.UNIVERSITY_NAME }}-service`\n*Actor:* `${{ github.actor }}`${{ (inputs.pr_url && inputs.pr_number) && format('\n*PR:* <{0}|#{1}>', inputs.pr_url, inputs.pr_number) || (github.event.pull_request.html_url && format('\n*PR:* <{0}|#{1}>', github.event.pull_request.html_url, github.event.pull_request.number)) || '' }}\n*Action Logs:* (<https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>) :x:"
+            }
